@@ -63,12 +63,9 @@ export function FilterForm({
           <input
             value={filters.query}
             onChange={(e) => onChange({ query: e.target.value })}
-            placeholder={`e.g. "Black Lotus" or o:"draw a card"`}
+            placeholder={`Black Lotus or draw a card`}
             className="field w-full rounded-xl px-3 py-2 text-sm"
           />
-          <div className="mt-1 text-[11px] text-white/40">
-            Raw Scryfall syntax allowed.
-          </div>
         </div>
 
         <div>
@@ -82,9 +79,6 @@ export function FilterForm({
                 onToggle={toggleColor}
               />
             ))}
-          </div>
-          <div className="mt-1 text-[11px] text-white/40">
-            Uses Scryfall color syntax: c:w, c&gt;=b, etc.
           </div>
         </div>
       </div>

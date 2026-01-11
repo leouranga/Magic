@@ -1,6 +1,4 @@
 "use client";
-
-import * as React from "react";
 import type { ScryfallCard } from "@/lib/scryfall-types";
 import { CardSkeleton, CardTile } from "@/components/CardTile";
 

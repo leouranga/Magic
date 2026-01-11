@@ -1,6 +1,4 @@
-// src/app/cards/page.tsx
 "use client";
-
 import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/Button";
@@ -215,35 +213,11 @@ export default function CardsPage() {
 
   return (
     <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-[28px] border border-white/10 bg-black/20 px-4 py-10 md:px-8">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-24 -top-28 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,120,40,0.35),transparent_65%)] blur-2xl" />
-          <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,rgba(140,90,255,0.28),transparent_65%)] blur-2xl" />
-          <div className="absolute bottom-0 left-1/2 h-64 w-[900px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgba(255,180,110,0.14),transparent_70%)] blur-2xl" />
-        </div>
-
-        <div className="relative">
-          <div className="font-[var(--font-cinzel)] text-[42px] leading-[1] tracking-[0.08em] text-white/90 md:text-[72px]">
-            MAGIC
-          </div>
-          <div className="mt-2 text-sm text-white/[0.65] md:text-base">
-            Hunt cards with a dark, glassy UI — powered by Scryfall.
-          </div>
-          <div className="mt-4 text-xs text-white/[0.45]">
-            Tip: paste advanced syntax like{" "}
-            <span className="text-white/70">t:dragon r:mythic</span>.
-          </div>
-        </div>
-      </section>
-
       <div className="relative">
         <div className="glass rounded-3xl px-4 py-4 md:px-6 md:py-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <div className="text-sm font-semibold">Search</div>
-              <div className="text-xs text-white/[0.55]">
-                25 cards per page. Filters map to Scryfall syntax.
-              </div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -273,7 +247,7 @@ export default function CardsPage() {
               <input
                 value={filters.query}
                 onChange={(e) => onChange({ query: e.target.value })}
-                placeholder={`e.g. "Black Lotus" or o:"draw a card"`}
+                placeholder={`Black Lotus or draw a card`}
                 className="field w-full rounded-xl py-3 pl-9 pr-3 text-sm"
               />
             </div>
@@ -312,7 +286,7 @@ export default function CardsPage() {
 
         {!loading && cards.length === 0 && !error ? (
           <div className="glass rounded-2xl px-4 py-6 text-sm text-white/70">
-            No results. Try a different query or remove filters.
+            No results. Try again.
           </div>
         ) : null}
 
