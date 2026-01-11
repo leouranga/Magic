@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* ---------- global look ---------- */
+
+:root {
+  --bg0: #07060a;
+  --bg1: #0d0b12;
+  --ink: rgba(255, 255, 255, 0.92);
+  --ink-dim: rgba(255, 255, 255, 0.68);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-2: rgba(255, 255, 255, 0.10);
+  --stroke: rgba(255, 255, 255, 0.14);
+  --stroke-2: rgba(255, 255, 255, 0.22);
+  --warm: rgba(255, 140, 70, 0.30);
+  --warm-2: rgba(255, 110, 30, 0.20);
+  --cool: rgba(90, 70, 200, 0.18);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background: radial-gradient(1200px 800px at 50% -20%, rgba(255, 120, 40, 0.22), transparent 60%),
+              radial-gradient(900px 700px at 15% 15%, rgba(140, 90, 255, 0.16), transparent 55%),
+              radial-gradient(900px 700px at 85% 60%, rgba(255, 170, 90, 0.14), transparent 55%),
+              linear-gradient(180deg, var(--bg0), var(--bg1));
+  overflow-x: hidden;
+}
+
+/* grain overlay */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .55;
+}
+
+/* helper: glass panels */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
+  border: 1px solid var(--stroke);
+  box-shadow:
+    0 12px 50px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+  backdrop-filter: blur(18px);
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08));
+  border: 1px solid var(--stroke-2);
+  backdrop-filter: blur(22px);
+}
+
+.field {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  outline: none;
+  color: rgba(255,255,255,0.92);
+}
+.field:focus {
+  border-color: rgba(255,255,255,0.28);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.08);
+}
+
+/* ---------- card hover tilt ---------- */
+
+.card-tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tz: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+  transform-style: preserve-3d;
+  transition: transform 140ms ease, filter 180ms ease;
+  will-change: transform;
+}
+
+.card-tilt:hover {
+  --tz: 10px;
+  filter: drop-shadow(0 18px 40px rgba(0,0,0,0.55));
+}
+
+.card-shine {
+  position: relative;
+}
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 18px;
+  pointer-events: none;
+  background: radial-gradient(800px 300px at var(--sx, 50%) var(--sy, 0%), rgba(255,255,255,0.18), transparent 45%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.card-tilt:hover .card-shine::after {
+  opacity: 1;
+}
+
+/* ---------- scrollbars (nice, but subtle) ---------- */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,0.35);
+}
+*::-webkit-scrollbar-track { background: rgba(0,0,0,0.25); }
